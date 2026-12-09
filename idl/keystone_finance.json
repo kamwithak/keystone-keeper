@@ -1,0 +1,4744 @@
+{
+  "address": "E7tpCcxtvuTXLAckBGWb1AsndpLQ1Y9hQA3iGYSXz2vJ",
+  "metadata": {
+    "name": "keystone_finance",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "The ksUSD vault: jitoSOL staking yield, hedged with a Phoenix SOL-PERP short"
+  },
+  "instructions": [
+    {
+      "name": "accept_admin",
+      "discriminator": [
+        112,
+        42,
+        45,
+        90,
+        116,
+        181,
+        13,
+        170
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "new_admin",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "add_margin",
+      "docs": [
+        "Top up Phoenix margin on a live position. The keeper's only defence",
+        "against liquidation — see `add_margin.rs` for why a static buffer isn't",
+        "one."
+      ],
+      "discriminator": [
+        211,
+        238,
+        238,
+        90,
+        223,
+        228,
+        228,
+        76
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_canonical_account",
+          "docs": [
+            "Vault's canonical collateral-token ATA (the Phoenix margin token)."
+          ],
+          "writable": true
+        },
+        {
+          "name": "ember_program"
+        },
+        {
+          "name": "ember_state"
+        },
+        {
+          "name": "ember_vault",
+          "writable": true
+        },
+        {
+          "name": "canonical_mint",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "phoenix_program"
+        },
+        {
+          "name": "phoenix_log_authority"
+        },
+        {
+          "name": "phoenix_global_config",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader",
+          "writable": true
+        },
+        {
+          "name": "global_vault",
+          "writable": true
+        },
+        {
+          "name": "phoenix_market"
+        },
+        {
+          "name": "spline_collection"
+        },
+        {
+          "name": "keeper",
+          "docs": [
+            "Keeper-gated."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "usdc_amount",
+          "type": "u64"
+        },
+        {
+          "name": "arena_account_count",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "attest_nav",
+      "discriminator": [
+        196,
+        213,
+        208,
+        152,
+        72,
+        41,
+        73,
+        111
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account"
+        },
+        {
+          "name": "vault_jitosol_account"
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "jitosol_oracle"
+        },
+        {
+          "name": "phoenix_trader"
+        },
+        {
+          "name": "jito_stake_pool"
+        },
+        {
+          "name": "keeper",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_nav_usdc",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_wind_down",
+      "discriminator": [
+        193,
+        100,
+        73,
+        94,
+        150,
+        131,
+        140,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "ksusd_mint",
+          "writable": true
+        },
+        {
+          "name": "user_ksusd_account",
+          "writable": true
+        },
+        {
+          "name": "user_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "close_position",
+      "discriminator": [
+        123,
+        134,
+        81,
+        0,
+        49,
+        68,
+        98,
+        98
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_jitosol_account",
+          "writable": true
+        },
+        {
+          "name": "vault_canonical_account",
+          "writable": true
+        },
+        {
+          "name": "phoenix_program"
+        },
+        {
+          "name": "ember_program"
+        },
+        {
+          "name": "phoenix_log_authority"
+        },
+        {
+          "name": "phoenix_global_config",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader",
+          "writable": true
+        },
+        {
+          "name": "phoenix_market",
+          "writable": true
+        },
+        {
+          "name": "perp_asset_map",
+          "writable": true
+        },
+        {
+          "name": "global_vault",
+          "writable": true
+        },
+        {
+          "name": "spline_collection",
+          "writable": true
+        },
+        {
+          "name": "withdraw_queue",
+          "writable": true
+        },
+        {
+          "name": "ember_state"
+        },
+        {
+          "name": "ember_vault",
+          "writable": true
+        },
+        {
+          "name": "canonical_mint",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "jitosol_oracle",
+          "docs": [
+            "on-chain floor on the jitoSOL→USDC swap."
+          ]
+        },
+        {
+          "name": "sol_oracle",
+          "docs": [
+            "buy-back against the mark."
+          ]
+        },
+        {
+          "name": "jupiter_program"
+        },
+        {
+          "name": "keeper",
+          "docs": [
+            "Permissionless crank."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "arena_account_count",
+          "type": "u8"
+        },
+        {
+          "name": "min_base_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_quote_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_usdc_out",
+          "type": "u64"
+        },
+        {
+          "name": "jupiter_swap_data",
+          "type": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "collect_fees",
+      "discriminator": [
+        164,
+        152,
+        207,
+        99,
+        30,
+        186,
+        19,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "admin_usdc_account",
+          "docs": [
+            "Admin's USDC account — receives the admin share of the perf fee."
+          ],
+          "writable": true
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit",
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "ksusd_mint",
+          "writable": true
+        },
+        {
+          "name": "user_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "user_ksusd_account",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader"
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "usdc_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "emergency_close",
+      "discriminator": [
+        72,
+        5,
+        66,
+        138,
+        108,
+        194,
+        37,
+        175
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_jitosol_account",
+          "writable": true
+        },
+        {
+          "name": "vault_canonical_account",
+          "writable": true
+        },
+        {
+          "name": "phoenix_program"
+        },
+        {
+          "name": "ember_program"
+        },
+        {
+          "name": "phoenix_log_authority"
+        },
+        {
+          "name": "phoenix_global_config",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader",
+          "writable": true
+        },
+        {
+          "name": "phoenix_market",
+          "writable": true
+        },
+        {
+          "name": "perp_asset_map",
+          "writable": true
+        },
+        {
+          "name": "global_vault",
+          "writable": true
+        },
+        {
+          "name": "spline_collection",
+          "writable": true
+        },
+        {
+          "name": "withdraw_queue",
+          "writable": true
+        },
+        {
+          "name": "ember_state"
+        },
+        {
+          "name": "ember_vault",
+          "writable": true
+        },
+        {
+          "name": "canonical_mint",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "jitosol_oracle",
+          "docs": [
+            "on-chain floor on the jitoSOL→USDC swap; because this crank is",
+            "permissionless, the min-out cannot be caller-supplied."
+          ]
+        },
+        {
+          "name": "sol_oracle",
+          "docs": [
+            "buy-back against the mark, since anyone may call this."
+          ]
+        },
+        {
+          "name": "jupiter_program"
+        },
+        {
+          "name": "cranker",
+          "docs": [
+            "Permissionless crank."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "arena_account_count",
+          "type": "u8"
+        },
+        {
+          "name": "min_base_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_quote_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "jupiter_swap_data",
+          "type": "bytes"
+        }
+      ]
+    },
+    {
+      "name": "enable_lending",
+      "discriminator": [
+        53,
+        174,
+        231,
+        54,
+        114,
+        233,
+        136,
+        108
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "kamino_usdc_reserve",
+          "docs": [
+            "lend/unlend ix via `address = vault.kamino_lend_reserve`."
+          ]
+        },
+        {
+          "name": "kamino_collateral_mint",
+          "docs": [
+            "Kamino's cToken mint for the USDC reserve."
+          ]
+        },
+        {
+          "name": "vault_lend_collateral_ata",
+          "docs": [
+            "Vault-side cToken ATA (canonical). Idle-USDC lending lands here."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "kamino_collateral_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "enable_phoenix",
+      "discriminator": [
+        196,
+        186,
+        225,
+        175,
+        248,
+        80,
+        118,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "phoenix_trader",
+          "docs": [
+            "registered off-chain. Verified against the derived PDA in the handler."
+          ]
+        },
+        {
+          "name": "phoenix_market"
+        },
+        {
+          "name": "perp_asset_map",
+          "docs": [
+            "order path can pin it; it cannot be derived from seeds."
+          ]
+        },
+        {
+          "name": "phoenix_global_config",
+          "address": "2zskx2iyCvb6Stg7RBZkt1f6MrF4dpYtMG3yMvKwqtUZ"
+        },
+        {
+          "name": "canonical_mint",
+          "docs": [
+            "Ember canonical collateral mint (USDC wraps 1:1 into this for Phoenix)."
+          ]
+        },
+        {
+          "name": "phoenix_canonical_ata",
+          "docs": [
+            "Vault's canonical-token ATA (the Phoenix margin token)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "canonical_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "perp_asset_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_wind_down",
+      "discriminator": [
+        221,
+        139,
+        6,
+        215,
+        170,
+        122,
+        156,
+        242
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "ksusd_mint",
+          "docs": [
+            "ksUSD share mint. Authority will be the vault PDA."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "jitosol_mint"
+        },
+        {
+          "name": "vault_usdc_account",
+          "docs": [
+            "Vault's MAIN USDC account — the canonical associated token account of",
+            "(vault, usdc_mint). Every value-moving instruction pins its",
+            "`vault_usdc_account` to this derived address, so it can never be",
+            "substituted (e.g. with an attacker-created vault-owned token account)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "usdc_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "program",
+          "address": "E7tpCcxtvuTXLAckBGWb1AsndpLQ1Y9hQA3iGYSXz2vJ"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitializeParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "lend_idle_usdc",
+      "discriminator": [
+        49,
+        51,
+        149,
+        6,
+        128,
+        69,
+        71,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_collateral_account",
+          "docs": [
+            "Vault's cToken ATA — receives the cTokens that represent the lent USDC."
+          ],
+          "writable": true
+        },
+        {
+          "name": "kamino_reserve",
+          "writable": true
+        },
+        {
+          "name": "kamino_reserve_liquidity_mint"
+        },
+        {
+          "name": "kamino_lending_market"
+        },
+        {
+          "name": "kamino_lending_market_authority"
+        },
+        {
+          "name": "kamino_reserve_liquidity_supply",
+          "writable": true
+        },
+        {
+          "name": "kamino_reserve_collateral_mint",
+          "writable": true
+        },
+        {
+          "name": "kamino_program"
+        },
+        {
+          "name": "keeper",
+          "docs": [
+            "Permissionless? No — keeper-gated."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "instruction_sysvar"
+        }
+      ],
+      "args": [
+        {
+          "name": "usdc_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "open_position",
+      "discriminator": [
+        135,
+        128,
+        47,
+        77,
+        15,
+        152,
+        240,
+        49
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_jitosol_account",
+          "writable": true
+        },
+        {
+          "name": "vault_canonical_account",
+          "docs": [
+            "Vault's canonical collateral-token ATA (Phoenix margin token)."
+          ],
+          "writable": true
+        },
+        {
+          "name": "phoenix_program"
+        },
+        {
+          "name": "ember_program"
+        },
+        {
+          "name": "phoenix_log_authority"
+        },
+        {
+          "name": "phoenix_global_config",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader",
+          "writable": true
+        },
+        {
+          "name": "phoenix_market",
+          "writable": true
+        },
+        {
+          "name": "perp_asset_map",
+          "writable": true
+        },
+        {
+          "name": "global_vault",
+          "writable": true
+        },
+        {
+          "name": "spline_collection",
+          "writable": true
+        },
+        {
+          "name": "ember_state"
+        },
+        {
+          "name": "ember_vault",
+          "writable": true
+        },
+        {
+          "name": "canonical_mint",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "jupiter_program"
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "jitosol_oracle"
+        },
+        {
+          "name": "jito_stake_pool"
+        },
+        {
+          "name": "keeper",
+          "docs": [
+            "Keeper-gated."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "usdc_amount",
+          "type": "u64"
+        },
+        {
+          "name": "margin_usdc",
+          "type": "u64"
+        },
+        {
+          "name": "max_short_base_lots",
+          "type": "u64"
+        },
+        {
+          "name": "min_base_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_quote_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_jitosol_out",
+          "type": "u64"
+        },
+        {
+          "name": "jupiter_swap_data",
+          "type": "bytes"
+        },
+        {
+          "name": "jupiter_account_count",
+          "type": "u8"
+        },
+        {
+          "name": "arena_account_count",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "process_withdrawal",
+      "discriminator": [
+        51,
+        97,
+        236,
+        17,
+        37,
+        33,
+        196,
+        64
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108,
+                  95,
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "withdrawal_request.request_id",
+                "account": "WithdrawalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "user_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "recipient_for_rent",
+          "docs": [
+            "Rent refund recipient — the original requester."
+          ],
+          "writable": true
+        },
+        {
+          "name": "cranker",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "rebalance_hedge",
+      "docs": [
+        "Resize the perp short so it matches the jitoSOL leg in SOL units.",
+        "",
+        "Takes no size argument on purpose: the program reads the spot leg, the",
+        "redemption rate and the venue's own position and computes the target",
+        "itself. The keeper decides only when to call and what fill floors it will",
+        "accept. See `rebalance_hedge.rs` for why the drift exists at all."
+      ],
+      "discriminator": [
+        35,
+        211,
+        159,
+        55,
+        42,
+        200,
+        179,
+        172
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_jitosol_account",
+          "docs": [
+            "The spot leg. Read-only — a resize moves the perp, never the spot."
+          ]
+        },
+        {
+          "name": "phoenix_program"
+        },
+        {
+          "name": "phoenix_log_authority"
+        },
+        {
+          "name": "phoenix_global_config",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader",
+          "writable": true
+        },
+        {
+          "name": "phoenix_market",
+          "writable": true
+        },
+        {
+          "name": "perp_asset_map",
+          "writable": true
+        },
+        {
+          "name": "spline_collection",
+          "writable": true
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "jitosol_oracle"
+        },
+        {
+          "name": "jito_stake_pool"
+        },
+        {
+          "name": "keeper",
+          "docs": [
+            "Keeper-gated. Unlike `emergency_close` this moves the hedge rather than",
+            "removing it, so it is not a path we want open to anyone."
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "arena_account_count",
+          "type": "u8"
+        },
+        {
+          "name": "min_base_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_quote_lots_to_fill",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "reduce_position",
+      "docs": [
+        "De-lever proportionally: buy back part of the short, sell the matching",
+        "slice of the spot leg, route the proceeds to the buffer or back to margin.",
+        "",
+        "Permissionless once margin health falls below `hard_margin_floor_bps`,",
+        "and in that case restricted to `Margin` — see `reduce_position.rs`."
+      ],
+      "discriminator": [
+        96,
+        202,
+        33,
+        80,
+        24,
+        197,
+        33,
+        77
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_jitosol_account",
+          "writable": true
+        },
+        {
+          "name": "vault_canonical_account",
+          "writable": true
+        },
+        {
+          "name": "phoenix_program"
+        },
+        {
+          "name": "ember_program"
+        },
+        {
+          "name": "phoenix_log_authority"
+        },
+        {
+          "name": "phoenix_global_config",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader",
+          "writable": true
+        },
+        {
+          "name": "phoenix_market",
+          "writable": true
+        },
+        {
+          "name": "perp_asset_map",
+          "writable": true
+        },
+        {
+          "name": "global_vault",
+          "writable": true
+        },
+        {
+          "name": "spline_collection",
+          "writable": true
+        },
+        {
+          "name": "withdraw_queue",
+          "writable": true
+        },
+        {
+          "name": "ember_state"
+        },
+        {
+          "name": "ember_vault",
+          "writable": true
+        },
+        {
+          "name": "canonical_mint",
+          "writable": true
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "jitosol_oracle"
+        },
+        {
+          "name": "jupiter_program"
+        },
+        {
+          "name": "caller",
+          "docs": [
+            "Keeper, OR anyone at all once margin is below `hard_margin_floor_bps`."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "lots",
+          "type": "u64"
+        },
+        {
+          "name": "arena_account_count",
+          "type": "u8"
+        },
+        {
+          "name": "min_base_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_quote_lots_to_fill",
+          "type": "u64"
+        },
+        {
+          "name": "min_usdc_out",
+          "type": "u64"
+        },
+        {
+          "name": "jupiter_swap_data",
+          "type": "bytes"
+        },
+        {
+          "name": "destination",
+          "type": {
+            "defined": {
+              "name": "ReduceDestination"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_withdrawal",
+      "discriminator": [
+        251,
+        85,
+        121,
+        205,
+        56,
+        201,
+        12,
+        177
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "withdrawal_request",
+          "docs": [
+            "Per-request PDA — created here, processed/closed by process_withdrawal.",
+            "Seed is `(vault, queue_next_id)` for global FIFO ordering."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119,
+                  97,
+                  108,
+                  95,
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "vault"
+              },
+              {
+                "kind": "account",
+                "path": "vault.queue_next_id",
+                "account": "Vault"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ksusd_mint",
+          "writable": true
+        },
+        {
+          "name": "user_ksusd_account",
+          "writable": true
+        },
+        {
+          "name": "user_usdc_account",
+          "docs": [
+            "User's USDC destination (recorded on the request; paid out at process time)."
+          ]
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "reset_peak",
+      "discriminator": [
+        55,
+        15,
+        205,
+        67,
+        153,
+        93,
+        51,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_oracles",
+      "discriminator": [
+        85,
+        38,
+        75,
+        154,
+        116,
+        41,
+        90,
+        188
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "jitosol_oracle"
+        },
+        {
+          "name": "jito_stake_pool"
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_pause",
+      "discriminator": [
+        63,
+        32,
+        154,
+        2,
+        56,
+        103,
+        79,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "settle",
+      "discriminator": [
+        175,
+        42,
+        185,
+        87,
+        144,
+        131,
+        102,
+        212
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account"
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "jitosol_oracle"
+        },
+        {
+          "name": "jito_stake_pool"
+        },
+        {
+          "name": "cranker",
+          "docs": [
+            "Permissionless."
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "funding_apr_bps_now",
+          "type": "i32"
+        }
+      ]
+    },
+    {
+      "name": "transfer_admin",
+      "discriminator": [
+        42,
+        242,
+        66,
+        106,
+        228,
+        10,
+        111,
+        156
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "new_admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "unlend_usdc",
+      "discriminator": [
+        13,
+        223,
+        188,
+        184,
+        9,
+        91,
+        7,
+        11
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "vault_collateral_account",
+          "writable": true
+        },
+        {
+          "name": "kamino_reserve",
+          "writable": true
+        },
+        {
+          "name": "kamino_reserve_liquidity_mint"
+        },
+        {
+          "name": "kamino_lending_market"
+        },
+        {
+          "name": "kamino_lending_market_authority"
+        },
+        {
+          "name": "kamino_reserve_collateral_mint",
+          "writable": true
+        },
+        {
+          "name": "kamino_reserve_liquidity_supply",
+          "writable": true
+        },
+        {
+          "name": "kamino_program"
+        },
+        {
+          "name": "keeper",
+          "docs": [
+            "Keeper-gated (B3). Permissionless was a grief vector."
+          ],
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "instruction_sysvar"
+        }
+      ],
+      "args": [
+        {
+          "name": "collateral_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_params",
+      "discriminator": [
+        108,
+        178,
+        190,
+        95,
+        94,
+        203,
+        116,
+        20
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true,
+          "relations": [
+            "vault"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "UpdateParamsArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "withdraw_instant",
+      "discriminator": [
+        235,
+        18,
+        178,
+        1,
+        234,
+        131,
+        136,
+        103
+      ],
+      "accounts": [
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "ksusd_mint",
+          "writable": true
+        },
+        {
+          "name": "user_ksusd_account",
+          "writable": true
+        },
+        {
+          "name": "user_usdc_account",
+          "writable": true
+        },
+        {
+          "name": "phoenix_trader"
+        },
+        {
+          "name": "sol_oracle"
+        },
+        {
+          "name": "user",
+          "signer": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "shares",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Vault",
+      "discriminator": [
+        211,
+        8,
+        232,
+        43,
+        2,
+        152,
+        117,
+        119
+      ]
+    },
+    {
+      "name": "WithdrawalRequest",
+      "discriminator": [
+        242,
+        88,
+        147,
+        173,
+        182,
+        62,
+        229,
+        193
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AdminTransferProposed",
+      "discriminator": [
+        203,
+        168,
+        175,
+        51,
+        239,
+        104,
+        20,
+        85
+      ]
+    },
+    {
+      "name": "AdminTransferred",
+      "discriminator": [
+        255,
+        147,
+        182,
+        5,
+        199,
+        217,
+        38,
+        179
+      ]
+    },
+    {
+      "name": "DeltaObserved",
+      "discriminator": [
+        180,
+        128,
+        145,
+        217,
+        182,
+        142,
+        212,
+        195
+      ]
+    },
+    {
+      "name": "DeltaRebalanced",
+      "discriminator": [
+        101,
+        207,
+        19,
+        17,
+        19,
+        157,
+        42,
+        189
+      ]
+    },
+    {
+      "name": "DepegAutoPaused",
+      "discriminator": [
+        153,
+        48,
+        174,
+        34,
+        188,
+        201,
+        216,
+        174
+      ]
+    },
+    {
+      "name": "DepositEvent",
+      "discriminator": [
+        120,
+        248,
+        61,
+        83,
+        31,
+        142,
+        107,
+        144
+      ]
+    },
+    {
+      "name": "FeesCollected",
+      "discriminator": [
+        233,
+        23,
+        117,
+        225,
+        107,
+        178,
+        254,
+        8
+      ]
+    },
+    {
+      "name": "IdleLent",
+      "discriminator": [
+        110,
+        195,
+        106,
+        157,
+        195,
+        93,
+        211,
+        177
+      ]
+    },
+    {
+      "name": "IdleUnlent",
+      "discriminator": [
+        28,
+        67,
+        215,
+        188,
+        163,
+        113,
+        83,
+        113
+      ]
+    },
+    {
+      "name": "LendingEnabled",
+      "discriminator": [
+        90,
+        89,
+        77,
+        68,
+        133,
+        225,
+        206,
+        183
+      ]
+    },
+    {
+      "name": "MarginAdded",
+      "discriminator": [
+        121,
+        187,
+        28,
+        95,
+        195,
+        171,
+        37,
+        8
+      ]
+    },
+    {
+      "name": "NavAttested",
+      "discriminator": [
+        124,
+        245,
+        208,
+        163,
+        39,
+        0,
+        141,
+        135
+      ]
+    },
+    {
+      "name": "NavAttesterStalled",
+      "discriminator": [
+        151,
+        62,
+        58,
+        16,
+        160,
+        22,
+        138,
+        224
+      ]
+    },
+    {
+      "name": "OraclesSet",
+      "discriminator": [
+        211,
+        1,
+        214,
+        66,
+        241,
+        225,
+        161,
+        102
+      ]
+    },
+    {
+      "name": "ParamsUpdated",
+      "discriminator": [
+        2,
+        163,
+        138,
+        99,
+        135,
+        11,
+        136,
+        169
+      ]
+    },
+    {
+      "name": "PauseToggled",
+      "discriminator": [
+        105,
+        215,
+        89,
+        53,
+        198,
+        232,
+        136,
+        161
+      ]
+    },
+    {
+      "name": "PeakReset",
+      "discriminator": [
+        95,
+        24,
+        177,
+        207,
+        7,
+        22,
+        50,
+        225
+      ]
+    },
+    {
+      "name": "PhoenixEnabled",
+      "discriminator": [
+        17,
+        238,
+        100,
+        91,
+        106,
+        72,
+        218,
+        32
+      ]
+    },
+    {
+      "name": "PositionClosed",
+      "discriminator": [
+        157,
+        163,
+        227,
+        228,
+        13,
+        97,
+        138,
+        121
+      ]
+    },
+    {
+      "name": "PositionOpened",
+      "discriminator": [
+        237,
+        175,
+        243,
+        230,
+        147,
+        117,
+        101,
+        121
+      ]
+    },
+    {
+      "name": "PositionReduced",
+      "discriminator": [
+        251,
+        198,
+        158,
+        1,
+        128,
+        208,
+        153,
+        2
+      ]
+    },
+    {
+      "name": "WindDownClaimed",
+      "discriminator": [
+        32,
+        198,
+        255,
+        119,
+        126,
+        19,
+        161,
+        146
+      ]
+    },
+    {
+      "name": "WindDownInitiated",
+      "discriminator": [
+        23,
+        249,
+        79,
+        226,
+        22,
+        92,
+        166,
+        52
+      ]
+    },
+    {
+      "name": "WithdrawEvent",
+      "discriminator": [
+        22,
+        9,
+        133,
+        26,
+        160,
+        44,
+        71,
+        192
+      ]
+    },
+    {
+      "name": "WithdrawalProcessed",
+      "discriminator": [
+        127,
+        92,
+        169,
+        199,
+        212,
+        241,
+        193,
+        65
+      ]
+    },
+    {
+      "name": "WithdrawalRequested",
+      "discriminator": [
+        75,
+        207,
+        21,
+        12,
+        160,
+        102,
+        150,
+        55
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Unauthorized: admin signature required"
+    },
+    {
+      "code": 6001,
+      "name": "Paused",
+      "msg": "Vault is paused"
+    },
+    {
+      "code": 6002,
+      "name": "MathOverflow",
+      "msg": "Math overflow in calculation"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidParams",
+      "msg": "Invalid configuration parameters"
+    },
+    {
+      "code": 6004,
+      "name": "ZeroDeposit",
+      "msg": "Deposit amount is zero"
+    },
+    {
+      "code": 6005,
+      "name": "DepositCapExceeded",
+      "msg": "Deposit would exceed the vault's deposit cap"
+    },
+    {
+      "code": 6006,
+      "name": "InsufficientShares",
+      "msg": "Insufficient ksUSD shares for redemption"
+    },
+    {
+      "code": 6007,
+      "name": "InsufficientLiquidityBuffer",
+      "msg": "Insufficient idle USDC to fulfill instant withdrawal; use request_withdrawal instead"
+    },
+    {
+      "code": 6008,
+      "name": "SlippageExceeded",
+      "msg": "Slippage exceeds maximum allowed"
+    },
+    {
+      "code": 6009,
+      "name": "PositionAlreadyOpen",
+      "msg": "A position is already open; cannot open another"
+    },
+    {
+      "code": 6010,
+      "name": "PositionNotOpen",
+      "msg": "No active position to operate on"
+    },
+    {
+      "code": 6011,
+      "name": "FundingThresholdNotMet",
+      "msg": "Smoothed funding rate is outside the threshold band for the requested mode"
+    },
+    {
+      "code": 6012,
+      "name": "MinDwellNotElapsed",
+      "msg": "Min dwell time not yet elapsed since last mode change"
+    },
+    {
+      "code": 6013,
+      "name": "KaminoCpiFailed",
+      "msg": "Kamino CPI failed"
+    },
+    {
+      "code": 6014,
+      "name": "PhoenixCpiFailed",
+      "msg": "Phoenix CPI failed"
+    },
+    {
+      "code": 6015,
+      "name": "EmberCpiFailed",
+      "msg": "Ember CPI failed"
+    },
+    {
+      "code": 6016,
+      "name": "JupiterSwapFailed",
+      "msg": "Jupiter swap CPI failed"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidMint",
+      "msg": "Invalid token mint provided"
+    },
+    {
+      "code": 6018,
+      "name": "StaleOracle",
+      "msg": "Oracle price is stale or unavailable"
+    },
+    {
+      "code": 6019,
+      "name": "OracleConfidenceExceeded",
+      "msg": "Oracle confidence interval too wide"
+    },
+    {
+      "code": 6020,
+      "name": "EmergencyDrawdown",
+      "msg": "NAV has dropped beyond the emergency-close drawdown threshold"
+    },
+    {
+      "code": 6021,
+      "name": "LstDepeg",
+      "msg": "LST price has deviated beyond the depeg threshold"
+    },
+    {
+      "code": 6022,
+      "name": "WithdrawalAlreadyProcessed",
+      "msg": "Withdrawal request has already been processed"
+    },
+    {
+      "code": 6023,
+      "name": "WithdrawalUserMismatch",
+      "msg": "Withdrawal request belongs to a different user"
+    },
+    {
+      "code": 6024,
+      "name": "WithdrawalNotNextInQueue",
+      "msg": "Queued requests must be processed strictly in FIFO order"
+    },
+    {
+      "code": 6025,
+      "name": "BelowMinRequestShares",
+      "msg": "Requested shares below minimum withdrawal size"
+    },
+    {
+      "code": 6026,
+      "name": "QueueCapExceeded",
+      "msg": "Withdrawal queue would exceed configured max pending size"
+    },
+    {
+      "code": 6027,
+      "name": "NavChangeExceedsCap",
+      "msg": "Attested NAV change exceeds the per-hour cap"
+    },
+    {
+      "code": 6028,
+      "name": "NavStale",
+      "msg": "NAV stale — settle / attest_nav required before this operation"
+    },
+    {
+      "code": 6029,
+      "name": "FundingSignalStale",
+      "msg": "Funding-rate signal stale; settle must run before opening positions"
+    },
+    {
+      "code": 6030,
+      "name": "DrawdownTriggerLatent",
+      "msg": "Drawdown trigger requires N consecutive settles below threshold"
+    },
+    {
+      "code": 6031,
+      "name": "LendingNotEnabled",
+      "msg": "Lending venue not initialized (call enable_lending first)"
+    },
+    {
+      "code": 6032,
+      "name": "LendingBreachesBuffer",
+      "msg": "Lending would breach the liquidity buffer target"
+    },
+    {
+      "code": 6033,
+      "name": "WindDownActive",
+      "msg": "Vault is in wind-down mode; new positions / deposits disabled"
+    },
+    {
+      "code": 6034,
+      "name": "NoPendingAdmin",
+      "msg": "No pending admin to accept"
+    },
+    {
+      "code": 6035,
+      "name": "NotPendingAdmin",
+      "msg": "Signer is not the pending admin"
+    },
+    {
+      "code": 6036,
+      "name": "BootstrapResidualUsdc",
+      "msg": "Vault residual USDC must be cleared before first deposit"
+    },
+    {
+      "code": 6037,
+      "name": "FundingRateInsane",
+      "msg": "Funding rate sanity check failed (absurd value reported by the venue)"
+    },
+    {
+      "code": 6038,
+      "name": "PhoenixMarketNotActive",
+      "msg": "Phoenix SOL-PERP market is not active (halted / settlement / delisted)"
+    },
+    {
+      "code": 6039,
+      "name": "PerpShortExceedsSizeCap",
+      "msg": "Perp short exceeds max_position_base_lots (absolute single-venue size cap)"
+    },
+    {
+      "code": 6040,
+      "name": "MarginBelowMinimum",
+      "msg": "Posted margin is below min_margin_bps of the deployed capital (leverage too high)"
+    },
+    {
+      "code": 6041,
+      "name": "MarginExceedsCap",
+      "msg": "Total posted margin would exceed the venue-exposure ceiling (half of effective NAV)"
+    },
+    {
+      "code": 6042,
+      "name": "PerpFillIncomplete",
+      "msg": "Perp order filled for less than the requested size — the hedge would be short of the spot leg"
+    },
+    {
+      "code": 6043,
+      "name": "DeltaWithinBand",
+      "msg": "Delta is inside the rebalance band — nothing to correct"
+    },
+    {
+      "code": 6044,
+      "name": "RebalanceDisabled",
+      "msg": "Rebalancing is disabled: delta_band_bps or perp_base_lot_lamports is unset"
+    },
+    {
+      "code": 6045,
+      "name": "RebalanceWrongDirection",
+      "msg": "Rebalance would move the position the wrong way"
+    },
+    {
+      "code": 6046,
+      "name": "MarginAboveFloor",
+      "msg": "Margin health is above the floor — the permissionless delever is not open"
+    },
+    {
+      "code": 6047,
+      "name": "MintRateLimited",
+      "msg": "Deposit exceeds the mint rate limit for the current window"
+    },
+    {
+      "code": 6048,
+      "name": "NavDisagreesWithVenue",
+      "msg": "Attested NAV disagrees with the position the venue actually shows"
+    },
+    {
+      "code": 6049,
+      "name": "KeeperMustNotBeAdmin",
+      "msg": "authorized_keeper must not be the admin: the keeper key runs hot"
+    },
+    {
+      "code": 6050,
+      "name": "WindDownRequiresUnlent",
+      "msg": "Unlend from Kamino before winding down: claim_wind_down pays from the vault USDC ATA, and only the keeper can unlend"
+    },
+    {
+      "code": 6051,
+      "name": "HedgeSizeMismatch",
+      "msg": "Perp short does not match the jitoSOL spot leg at the redemption rate"
+    }
+  ],
+  "types": [
+    {
+      "name": "AdminTransferProposed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "current_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AdminTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "previous_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DeltaObserved",
+      "docs": [
+        "Emitted on every attestation while a position is open — the \"delta on",
+        "accrual\" signal. Between rebalances this is the only thing reporting how far",
+        "the book has drifted, and it uses the same maths `rebalance_hedge` acts on."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "target_base_lots",
+            "type": "u64"
+          },
+          {
+            "name": "current_base_lots",
+            "type": "i64"
+          },
+          {
+            "name": "delta_bps",
+            "type": "u64"
+          },
+          {
+            "name": "band_bps",
+            "type": "u16"
+          },
+          {
+            "name": "breaches_band",
+            "docs": [
+              "True when a rebalance would fire on this reading."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "perp_equity_usdc",
+            "type": "i128"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DeltaRebalanced",
+      "docs": [
+        "Emitted on every rebalance that trades. The residual is what the clip left",
+        "behind, so a monitor can tell \"corrected\" from \"corrected as far as allowed\"."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "target_base_lots",
+            "type": "u64"
+          },
+          {
+            "name": "before_base_lots",
+            "type": "i64"
+          },
+          {
+            "name": "after_base_lots",
+            "type": "i64"
+          },
+          {
+            "name": "filled_lots",
+            "type": "u64"
+          },
+          {
+            "name": "clipped",
+            "type": "bool"
+          },
+          {
+            "name": "collateral_capped",
+            "docs": [
+              "True when the increase was limited by posted collateral rather than by",
+              "the clip — the signal that the position needs margin, not another call."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "observed_delta_bps",
+            "type": "u64"
+          },
+          {
+            "name": "residual_lots",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DepegAutoPaused",
+      "docs": [
+        "Emitted when the jitoSOL/SOL depeg guard trips and auto-pauses the vault."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DepositEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_amount",
+            "type": "u64"
+          },
+          {
+            "name": "shares_minted",
+            "type": "u64"
+          },
+          {
+            "name": "share_price_1e9",
+            "type": "u64"
+          },
+          {
+            "name": "new_total_shares",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "FeesCollected",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "perf_fee_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "new_hwm_share_price_1e9",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "IdleLent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "usdc_amount",
+            "type": "u64"
+          },
+          {
+            "name": "new_cost_basis",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "IdleUnlent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "collateral_burned",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_received",
+            "type": "u64"
+          },
+          {
+            "name": "new_cost_basis",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "liquidity_buffer_bps",
+            "type": "u16"
+          },
+          {
+            "name": "instant_buffer_bps",
+            "type": "u16"
+          },
+          {
+            "name": "funding_threshold_normal_bps",
+            "type": "i32"
+          },
+          {
+            "name": "perf_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "min_dwell_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "max_swap_slippage_bps",
+            "type": "u16"
+          },
+          {
+            "name": "emergency_close_dd_bps",
+            "type": "u16"
+          },
+          {
+            "name": "deposit_cap_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "min_request_shares",
+            "type": "u64"
+          },
+          {
+            "name": "max_pending_queue_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "max_nav_change_bps_per_hour",
+            "type": "u16"
+          },
+          {
+            "name": "funding_max_staleness_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "consecutive_dd_settles_required",
+            "type": "u8"
+          },
+          {
+            "name": "authorized_keeper",
+            "type": "pubkey"
+          },
+          {
+            "name": "lst_depeg_bps",
+            "type": "u16"
+          },
+          {
+            "name": "min_margin_bps",
+            "docs": [
+              "Minimum Phoenix margin as bps of deployed capital. Bounds leverage at",
+              "`(10_000 - min_margin_bps) / min_margin_bps`. `0` = disabled, which is",
+              "correct for a parked-only vault; set it before enabling the perp leg."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "hurdle_apr_bps",
+            "docs": [
+              "Hurdle (bps/yr) the vault must beat before any performance fee applies.",
+              "`0` = no hurdle. Should track the USDC lending benchmark."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LendingEnabled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "kamino_reserve",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_collateral_ata",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MarginAdded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "usdc_amount",
+            "type": "u64"
+          },
+          {
+            "name": "total_margin_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "effective_nav_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NavAttested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "prev_nav_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "new_nav_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "oracle_ceiling_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "share_price_1e9",
+            "type": "u64"
+          },
+          {
+            "name": "keeper",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NavAttesterStalled",
+      "docs": [
+        "Emitted when a Normal-mode vault is auto-paused because `attest_nav` stopped",
+        "feeding it. Page on this: it means the keeper's NAV duty is down and the",
+        "vault is one permissionless `emergency_close` away from unwinding to Idle."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "last_nav_attest_ts",
+            "type": "i64"
+          },
+          {
+            "name": "stalled_seconds",
+            "type": "i64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OraclesSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sol_oracle",
+            "type": "pubkey"
+          },
+          {
+            "name": "jitosol_oracle",
+            "type": "pubkey"
+          },
+          {
+            "name": "jito_stake_pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ParamsUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "liquidity_buffer_bps",
+            "type": "u16"
+          },
+          {
+            "name": "instant_buffer_bps",
+            "type": "u16"
+          },
+          {
+            "name": "funding_threshold_normal_bps",
+            "type": "i32"
+          },
+          {
+            "name": "perf_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "min_dwell_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "max_swap_slippage_bps",
+            "type": "u16"
+          },
+          {
+            "name": "emergency_close_dd_bps",
+            "type": "u16"
+          },
+          {
+            "name": "deposit_cap_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "authorized_keeper",
+            "type": "pubkey"
+          },
+          {
+            "name": "min_request_shares",
+            "type": "u64"
+          },
+          {
+            "name": "max_pending_queue_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "max_nav_change_bps_per_hour",
+            "type": "u16"
+          },
+          {
+            "name": "funding_max_staleness_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "consecutive_dd_settles_required",
+            "type": "u8"
+          },
+          {
+            "name": "lst_depeg_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_position_base_lots",
+            "type": "u64"
+          },
+          {
+            "name": "min_margin_bps",
+            "type": "u16"
+          },
+          {
+            "name": "hurdle_apr_bps",
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PauseToggled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PeakReset",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "new_peak_share_price_1e9",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PhoenixEnabled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "trader",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "canonical_ata",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mode",
+            "type": {
+              "defined": {
+                "name": "PositionMode"
+              }
+            }
+          },
+          {
+            "name": "base_amount_closed",
+            "type": "i64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionMode",
+      "docs": [
+        "Position mode the vault is currently in."
+      ],
+      "repr": {
+        "kind": "rust"
+      },
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Idle"
+          },
+          {
+            "name": "Normal"
+          },
+          {
+            "name": "WindDown"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mode",
+            "type": {
+              "defined": {
+                "name": "PositionMode"
+              }
+            }
+          },
+          {
+            "name": "usdc_amount",
+            "type": "u64"
+          },
+          {
+            "name": "margin_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "base_amount",
+            "type": "i64"
+          },
+          {
+            "name": "added",
+            "docs": [
+              "True when this added to an open position rather than opening one."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionReduced",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "requested_lots",
+            "type": "u64"
+          },
+          {
+            "name": "closed_lots",
+            "type": "u64"
+          },
+          {
+            "name": "before_base_lots",
+            "type": "i64"
+          },
+          {
+            "name": "after_base_lots",
+            "type": "i64"
+          },
+          {
+            "name": "jitosol_sold",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_from_spot",
+            "type": "u64"
+          },
+          {
+            "name": "margin_withdrawn",
+            "type": "u64"
+          },
+          {
+            "name": "margin_added",
+            "type": "u64"
+          },
+          {
+            "name": "health_bps_before",
+            "type": "u64"
+          },
+          {
+            "name": "permissionless",
+            "docs": [
+              "True when this ran on the margin-floor escape hatch rather than the keeper."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReduceDestination",
+      "docs": [
+        "Where the freed capital goes."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Buffer"
+          },
+          {
+            "name": "Margin"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateParamsArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "liquidity_buffer_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "instant_buffer_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "funding_threshold_normal_bps",
+            "type": {
+              "option": "i32"
+            }
+          },
+          {
+            "name": "perf_fee_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "min_dwell_seconds",
+            "type": {
+              "option": "u32"
+            }
+          },
+          {
+            "name": "max_swap_slippage_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "emergency_close_dd_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "deposit_cap_usdc",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "authorized_keeper",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "min_request_shares",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "max_pending_queue_usdc",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "max_nav_change_bps_per_hour",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "funding_max_staleness_seconds",
+            "type": {
+              "option": "u32"
+            }
+          },
+          {
+            "name": "consecutive_dd_settles_required",
+            "type": {
+              "option": "u8"
+            }
+          },
+          {
+            "name": "lst_depeg_bps",
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "max_position_base_lots",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "min_margin_bps",
+            "docs": [
+              "Minimum Phoenix margin as bps of deployed capital. Bounds leverage."
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "hurdle_apr_bps",
+            "docs": [
+              "Hurdle (bps/yr) below which no performance fee is charged."
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "perp_base_lot_lamports",
+            "docs": [
+              "Size of one Phoenix base lot in lamports (SOL-PERP = 10_000_000)."
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "delta_band_bps",
+            "docs": [
+              "Rebalance trigger: |delta| / effective NAV, bps. 0 disables."
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "max_rebalance_clip_lots",
+            "docs": [
+              "Per-call rebalance order ceiling, base lots. 0 disables."
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "hard_margin_floor_bps",
+            "docs": [
+              "Collateral/notional floor (bps) below which `reduce_position` is",
+              "permissionless. 0 disables."
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "mint_window_seconds",
+            "docs": [
+              "Mint rate-limit window, seconds. 0 disables the limit."
+            ],
+            "type": {
+              "option": "u32"
+            }
+          },
+          {
+            "name": "mint_limit_per_window_usdc",
+            "docs": [
+              "USDC mintable per window. 0 disables the limit."
+            ],
+            "type": {
+              "option": "u64"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Vault",
+      "docs": [
+        "The ksUSD vault — single state struct."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Pending admin (two-step transfer). Pubkey::default() = no pending."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_padding_0",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "jitosol_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "ksusd_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "phoenix_trader",
+            "docs": [
+              "The vault's Phoenix cross-margin trader account PDA (authority = vault).",
+              "Registered + capability-enabled off-chain via the Rise SDK; pinned here."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "phoenix_market",
+            "docs": [
+              "SOL-PERP orderbook (market) account on Phoenix."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "phoenix_global_config",
+            "docs": [
+              "Phoenix global configuration account."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "canonical_mint",
+            "docs": [
+              "Ember canonical collateral mint (USDC is wrapped 1:1 into this for Phoenix)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "phoenix_canonical_ata",
+            "docs": [
+              "Vault's canonical-token ATA (Phoenix margin token). Pinned at enable."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "phoenix_perp_asset_id",
+            "docs": [
+              "SOL-PERP asset id in the perp_asset_map (for reading the signed position)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "phoenix_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "_padding_1",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "kamino_lend_reserve",
+            "docs": [
+              "Kamino USDC reserve we lend idle USDC into."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_lend_collateral_ata",
+            "docs": [
+              "Vault's cToken ATA for the Kamino lending venue."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "kamino_lending_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "_padding_lend",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "usdc_lent_kamino",
+            "docs": [
+              "USDC base units deposited at Kamino from the vault's main USDC ATA."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "sol_oracle",
+            "docs": [
+              "Pyth SOL/USD account. Used for fill-price assertion + NAV computation."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "jitosol_oracle",
+            "docs": [
+              "Pyth jitoSOL/USD account. MARKET price — used for NAV and as the",
+              "numerator of the depeg check."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "jito_stake_pool",
+            "docs": [
+              "Jito's stake pool account, which gives jitoSOL's redemption rate in SOL:",
+              "the baseline for the depeg check (see `oracle::check_jitosol_depeg`)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "oracles_initialized",
+            "type": "bool"
+          },
+          {
+            "name": "_padding_oracles",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "total_shares",
+            "type": "u64"
+          },
+          {
+            "name": "cached_nav_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "last_settle_ts",
+            "type": "i64"
+          },
+          {
+            "name": "last_nav_attest_ts",
+            "type": "i64"
+          },
+          {
+            "name": "hwm_share_price_1e9",
+            "docs": [
+              "High-water-mark share price (1e9 scale). Anchor for perf-fee accrual."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "peak_share_price_1e9",
+            "docs": [
+              "Peak share price ever observed (1e9 scale). Anchor for drawdown guard."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pending_perf_fees_usdc",
+            "docs": [
+              "Accrued-but-uncollected performance fees, USDC base units. Crystallized",
+              "on every price change via `accrue_perf_fees` and excluded from",
+              "`effective_nav` (so the share price is net of fees owed). `collect_fees`",
+              "pays this out and zeroes it."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "position_mode",
+            "type": {
+              "defined": {
+                "name": "PositionMode"
+              }
+            }
+          },
+          {
+            "name": "_padding_3",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "position_base_amount",
+            "docs": [
+              "Signed Phoenix base-lot position (negative = short SOL-PERP)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "usdc_margin_posted",
+            "docs": [
+              "USDC base units currently posted as Phoenix margin (via Ember)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "last_mode_change_ts",
+            "type": "i64"
+          },
+          {
+            "name": "queue_next_id",
+            "type": "u64"
+          },
+          {
+            "name": "queue_processed_through",
+            "type": "u64"
+          },
+          {
+            "name": "queue_pending_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "liquidity_buffer_bps",
+            "docs": [
+              "Total redemption buffer, bps of effective NAV. Satisfied by idle USDC",
+              "**plus** USDC lent to Kamino — see `instant_buffer_bps` for why those",
+              "are not the same thing."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "instant_buffer_bps",
+            "docs": [
+              "Raw-USDC floor, bps of effective NAV. The slice of the buffer that must",
+              "stay unlent so `withdraw_instant` can pay without a Kamino CPI.",
+              "",
+              "The rest is lent on Kamino, where it can be redeemed on demand, so it backs",
+              "withdrawals and still earns. `withdraw_instant` does not redeem from Kamino",
+              "itself, which keeps Kamino's liquidity and pause state out of the",
+              "instruction users rely on most. Anything larger goes through the queue.",
+              "",
+              "Invariant: `instant_buffer_bps <= liquidity_buffer_bps`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "funding_threshold_normal_bps",
+            "type": "i32"
+          },
+          {
+            "name": "perf_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "min_dwell_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "max_swap_slippage_bps",
+            "type": "u16"
+          },
+          {
+            "name": "emergency_close_dd_bps",
+            "type": "u16"
+          },
+          {
+            "name": "deposit_cap_usdc",
+            "docs": [
+              "Deposit cap, USDC base units. Convention:",
+              "`u64::MAX` → uncapped (default); 0 → paused; otherwise hard cap."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "min_request_shares",
+            "type": "u64"
+          },
+          {
+            "name": "max_pending_queue_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "max_nav_change_bps_per_hour",
+            "type": "u16"
+          },
+          {
+            "name": "funding_max_staleness_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "consecutive_dd_settles_required",
+            "type": "u8"
+          },
+          {
+            "name": "consecutive_dd_settles_observed",
+            "type": "u8"
+          },
+          {
+            "name": "lst_depeg_bps",
+            "docs": [
+              "jitoSOL/SOL ratio depeg threshold (bps below 1.0 SOL). e.g., 500 = 5%.",
+              "When oracle-derived `jitoSOL_price / SOL_price < 1.0 − threshold`,",
+              "`settle` flags `LstDepeg` and auto-pauses."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "_padding_params",
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "_padding_4",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "authorized_keeper",
+            "docs": [
+              "Keeper allowed to call `attest_nav`, `open_position`, `close_position`,",
+              "`lend_idle_usdc`, `unlend_usdc`. When set to `Pubkey::default()` the",
+              "vault is **keeper-frozen** — no signer can crank these instructions",
+              "until admin sets a real keeper via `update_params`. This is the",
+              "post-init state and also serves as an emergency-freeze primitive."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "funding_apr_smoothed_bps",
+            "type": "i32"
+          },
+          {
+            "name": "_padding_5",
+            "type": {
+              "array": [
+                "u8",
+                4
+              ]
+            }
+          },
+          {
+            "name": "funding_smooth_last_ts",
+            "type": "i64"
+          },
+          {
+            "name": "max_position_base_lots",
+            "docs": [
+              "Absolute cap on the perp short size (base lots) a single `open_position`",
+              "may establish. `0` = disabled."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "min_margin_bps",
+            "docs": [
+              "Minimum Phoenix margin as bps of the capital deployed by a single",
+              "`open_position` — i.e. `margin_usdc >= usdc_amount * min_margin_bps / 1e4`.",
+              "",
+              "Bounds leverage, which `max_position_base_lots` does not: without it a",
+              "keeper could post token margin against a full-size short.",
+              "",
+              "The rest of `usdc_amount` buys the jitoSOL the short is sized against, so",
+              "leverage is `(usdc_amount - margin_usdc) / margin_usdc`. 900 bps is at most",
+              "about 10.1x. `0` = disabled."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "hurdle_apr_bps",
+            "docs": [
+              "Hurdle rate (bps/yr) the vault must beat before any performance fee is",
+              "charged. `0` = no hurdle (fee on every gain above the HWM).",
+              "",
+              "Without this the 20% fee applies to the PARKED leg too — so a vault",
+              "sitting in USDC lending charges 20% for earning what a savings account",
+              "earns, and the holder nets ~70bps LESS than simply depositing the USDC",
+              "themselves. A hurdle set at the lending benchmark makes the fee a fee on",
+              "alpha rather than on beta.",
+              "",
+              "Implemented as a benchmark that ratchets `hwm_share_price_1e9` forward",
+              "with elapsed time, so the fee is charged only on the excess over it."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "last_fee_accrual_ts",
+            "docs": [
+              "Unix seconds of the last `accrue_perf_fees` call. Drives the hurdle",
+              "ratchet; independent of `last_settle_ts` because fees also accrue on",
+              "deposit, attest_nav and collect_fees."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "perp_base_lot_lamports",
+            "docs": [
+              "Size of one Phoenix base lot, in LAMPORTS. SOL-PERP is 0.01 SOL, so",
+              "10_000_000.",
+              "",
+              "Named in lamports rather than \"1e9 scale\" for a mundane but real reason:",
+              "Anchor's IDL camelCase turns a trailing `_1e9` into `1E9`, so the TS",
+              "client silently looks for a field the caller never sets and the program",
+              "rejects the whole args struct with `InstructionDidNotDeserialize`. A",
+              "digit-letter boundary in a field name is a trap; lamports is the",
+              "idiomatic unit anyway.",
+              "",
+              "Venue metadata the program cannot read for itself — Phoenix publishes",
+              "`baseLotsDecimals` in its REST snapshot, not at a known offset in an",
+              "account we already load. Admin-set, and the reason it has to exist:",
+              "without it the program cannot convert a jitoSOL balance into a lot count,",
+              "so it could not compute the hedge target itself and would have to trust",
+              "whatever size the keeper asked for.",
+              "",
+              "A wrong value here mis-sizes the target, but the damage is bounded twice",
+              "over: the delta band rejects a target that has not moved enough, and",
+              "`max_rebalance_clip_lots` caps how far any single order can act on a",
+              "target that has moved absurdly."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "delta_band_bps",
+            "docs": [
+              "Rebalance trigger: `|delta| / effective_nav`, in bps. `0` = disabled.",
+              "",
+              "The book is sized delta-neutral at open and then drifts, because jitoSOL",
+              "appreciates against SOL at the staking rate (~6.5%/yr, so ~1.6 bps/day).",
+              "Left alone, that accrual is unhedged SOL exposure — which is the yield",
+              "earned in SOL rather than in dollars. `rebalance_hedge` sweeps it back;",
+              "this band is what stops it churning on noise between sweeps."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_rebalance_clip_lots",
+            "docs": [
+              "Per-call ceiling on a rebalance order, in base lots. `0` = disabled.",
+              "",
+              "Bounds market impact: a rebalance is a market order, and the venue's book",
+              "is thin enough that an unclipped correction after a long quiet period",
+              "would pay for its own slippage several times over. Large corrections walk",
+              "in over several calls instead."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "last_rebalance_ts",
+            "docs": [
+              "Unix seconds of the last `rebalance_hedge` that actually traded."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "hard_margin_floor_bps",
+            "docs": [
+              "Collateral/notional floor, bps, below which `reduce_position` becomes",
+              "PERMISSIONLESS. `0` = disabled (keeper-only).",
+              "",
+              "The independent margin trigger. `emergency_close` fires on NAV drawdown,",
+              "but a hedged book does not lose NAV in a rally — it loses MARGIN while the",
+              "offsetting jitoSOL gain sits where Phoenix cannot count it. This is the",
+              "only breaker watching that, and making it permissionless is the point: it",
+              "must not depend on the keeper being alive."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "mint_window_seconds",
+            "docs": [
+              "Length of the rate-limit window, seconds. `0` = disabled.",
+              "",
+              "`deposit_cap_usdc` is a STOCK cap on total NAV; this is a FLOW cap. They",
+              "answer different questions: the cap asks \"how big may this vault get\",",
+              "the limit asks \"how fast may it get there\". A vault that fills its cap in",
+              "one block has had no chance to prove the machinery works."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "mint_limit_per_window_usdc",
+            "docs": [
+              "USDC mintable per window. `0` = disabled."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "mint_window_start_ts",
+            "docs": [
+              "Start of the current window, and USDC minted within it."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "minted_in_window_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "client_order_seq",
+            "docs": [
+              "Next `client_order_id` for venue orders. A counter rather than a timestamp,",
+              "since two orders can land in the same second."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "phoenix_perp_asset_map",
+            "docs": [
+              "Phoenix's perp asset map for `phoenix_market`, pinned at `enable_phoenix`.",
+              "",
+              "It cannot be derived, so it has to be recorded. `emergency_close` is open to",
+              "anyone, so every account in the order path has to be pinned."
+            ],
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WindDownClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares_burned",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_paid",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WindDownInitiated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "nav_snapshot_usdc",
+            "type": "u64"
+          },
+          {
+            "name": "total_shares",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "shares_burned",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_paid",
+            "type": "u64"
+          },
+          {
+            "name": "share_price_1e9",
+            "type": "u64"
+          },
+          {
+            "name": "new_total_shares",
+            "type": "u64"
+          },
+          {
+            "name": "was_queued",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalProcessed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_requested",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_paid",
+            "type": "u64"
+          },
+          {
+            "name": "cranker",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalRequest",
+      "docs": [
+        "A queued withdrawal request. One PDA per request, keyed by (vault, request_id)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "user_usdc_account",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_owed",
+            "docs": [
+              "USDC owed at the share price when shares were burned (upper bound)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "shares_burned",
+            "docs": [
+              "Number of shares burned (used for price-at-process haircut)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "requested_ts",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "_padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalRequested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_id",
+            "type": "u64"
+          },
+          {
+            "name": "shares_burned",
+            "type": "u64"
+          },
+          {
+            "name": "usdc_owed",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

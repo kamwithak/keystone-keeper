@@ -1,0 +1,22 @@
+node_modules/
+.DS_Store
+*.log
+
+# Configuration and keys
+.env
+.env.*
+!.env.example
+*keypair*.json
+keeper.json
+
+# Keeper runtime state
+.keeper-state.json
+.keeper-kill
+*.jsonl
+
+# Written by fork/start.sh: throwaway keys and state cloned from mainnet
+test-ledger/
+fork/*.json
+fork/*.env
+fork/.pyth-degraded
+fork/state/

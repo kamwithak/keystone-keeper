@@ -1,0 +1,43 @@
+{
+  "name": "keystone-keeper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The bot that runs the ksUSD vault on Solana: NAV, margin, hedge rebalancing, lending and the withdrawal queue.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dry-run": "KEEPER_MODE=dry-run KEEPER_INTERVAL=0 tsx src/index.ts",
+    "settle": "tsx src/settle-only.ts",
+    "status": "tsx src/status.ts",
+    "check": "tsx src/doctor.ts",
+    "lookup-table": "tsx src/create-lookup-table.ts",
+    "env:docs": "tsx src/lib/env.ts --docs > .env.example",
+    "backtest": "tsx backtest/backtest.ts",
+    "backtest:fetch": "tsx backtest/fetch-funding.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/unit/*.test.ts",
+    "fork": "tsx fork/start.ts",
+    "test:fork": "node --import tsx --test --test-concurrency=1 test/fork/*.test.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@pythnetwork/hermes-client": "^3.1.0",
+    "@pythnetwork/pyth-solana-receiver": "^0.16.0",
+    "@solana/spl-stake-pool": "^1.1.8",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.95.0",
+    "bn.js": "^5.2.1",
+    "dotenv": "^17.4.2",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "overrides": {
+    "@solana/web3.js": "$@solana/web3.js"
+  }
+}

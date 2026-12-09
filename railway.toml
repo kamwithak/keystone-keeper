@@ -1,0 +1,22 @@
+# Most of these are correctness constraints, not tuning. See docs/running.md.
+
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+# Two keepers would plan the same actions from the same state and send both, so
+# there is one replica and a redeploy stops the old one before starting the new.
+numReplicas = 1
+overlapSeconds = 0
+
+# Time for the outgoing keeper to finish its tick and save what is in flight.
+drainingSeconds = 180
+
+# It serves no HTTP, so an idle check would put it to sleep, and 30 minutes
+# without a keeper closes deposits and withdrawals.
+sleepApplication = false
+restartPolicyType = "ALWAYS"
+
+# The state file records transactions before they confirm. Without the volume, a
+# restart would forget them and could send one twice.
+requiredMountPath = "/data"

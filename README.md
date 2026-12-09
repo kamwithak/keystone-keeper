@@ -39,7 +39,7 @@ A few decisions shape the code:
 
 ```bash
 npm ci
-npm test                                  # 227 unit tests, no network
+npm test                                  # 218 unit tests, no network
 KEEPER_PROFILE=devnet npm run status      # reads the vault still on devnet; needs no key
 ```
 
